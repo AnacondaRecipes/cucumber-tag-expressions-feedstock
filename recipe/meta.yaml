@@ -1,5 +1,5 @@
 {% set name = "cucumber-tag-expressions" %}
-{% set version = "8.0.0" %}
+{% set version = "10.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,15 +7,16 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
-    sha256: 4af80282ff0349918c332428176089094019af6e2a381a2fd8f1c62a7a6bb7e8
+    sha256: b3ca4163660b247760031f88797ecde2c5384aac85f9d5908cb4750eddde89b7
   - url: https://github.com/cucumber/tag-expressions/archive/refs/tags/v{{ version }}.tar.gz
-    sha256: a991784b27ed1ea3e222112886b18db4b1d81eb5f0bc8cf3e2c4ba53cd031a20
+    sha256: 1c2229ee082ab3b4d4df9507aeb6bf84a9c859c6aac4b4a141f700c78c6663c6
     folder: gh_src
 
 build:
   number: 0
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   skip: true  # [py<310]
+
 requirements:
   host:
     - pip
